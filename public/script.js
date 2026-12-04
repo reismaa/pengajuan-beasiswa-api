@@ -52,7 +52,7 @@ form.addEventListener("submit", async function (event) {
                 </ul>
             `;
         }
-    } catch (error) {
+    } catch {
         hasilValidasi.hidden = false;
         hasilValidasi.className = "result error";
         hasilValidasi.textContent =
