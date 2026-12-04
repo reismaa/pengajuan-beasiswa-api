@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengajuan Beasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="form-card">
+            <div class="header">
+                <span class="label">LAYANAN MAHASISWA</span>
+                <h1>Formulir Pengajuan Beasiswa</h1>
+                <p>Lengkapi data berikut untuk melakukan validasi pengajuan beasiswa.</p>
+            </div>
+
+            <form id="pengajuanForm">
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama"
+                        placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div class="form-group">
+                    <label for="nim">Nomor Induk Mahasiswa (NIM)</label>
+                    <input type="text" id="nim" name="nim"
+                        placeholder="Masukkan NIM">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="contoh@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="programStudi">Program Studi</label>
+                    <input type="text" id="programStudi" name="programStudi"
+                        placeholder="Masukkan program studi">
+                </div>
+
+                <div class="form-group">
+                    <label for="ipk">IPK</label>
+                    <input type="number" id="ipk" name="ipk"
+                        placeholder="Contoh: 3.75" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label for="alasan">Alasan Pengajuan Beasiswa</label>
+                    <textarea id="alasan" name="alasan" rows="4"
+                        placeholder="Tuliskan alasan pengajuan beasiswa"></textarea>
+                </div>
+
+                <button type="submit">Validasi Pengajuan</button>
+
+                <div id="hasilValidasi" class="result" hidden></div>
+            </form>
+
+            <footer>
+                Sistem Validasi Pengajuan Beasiswa
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
