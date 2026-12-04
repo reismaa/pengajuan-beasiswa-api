@@ -1,3 +1,4 @@
+
 const globals = require("globals");
 
 module.exports = [
@@ -16,6 +17,14 @@ module.exports = [
       "no-undef": "error",
       "semi": ["error", "always"],
       "quotes": ["error", "double"]
+    }
+  },
+  {
+    files: ["public/**/*.js"],
+    languageOptions: {
+      globals: {
+        ...globals.browser
+      }
     }
   }
 ];
