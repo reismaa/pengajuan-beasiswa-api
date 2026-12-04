@@ -55,7 +55,7 @@ describe("Pengujian Validasi Formulir Pengajuan Beasiswa", () => {
     expect(result.errors).toContain("Format email tidak valid.");
   });
 
-  // Test 4: IPK di luar rentang
+  // Test 4: IPK melebihi batas maksimal
   test("TC-04: IPK melebihi batas maksimal", () => {
     const data = {
       nama: "Reisma",
@@ -70,8 +70,44 @@ describe("Pengujian Validasi Formulir Pengajuan Beasiswa", () => {
 
     expect(result.valid).toBe(false);
     expect(result.errors).toContain(
-      "IPK harus berupa angka antara 0 sampai 4."
+      "IPK harus berupa angka antara 3.5 sampai 4."
     );
+  });
+
+  // Test 5: IPK kurang dari batas minimal
+  test("TC-05: IPK kurang dari 3.5 ditolak", () => {
+    const data = {
+      nama: "Reisma",
+      nim: "2341760001",
+      email: "reisma@gmail.com",
+      programStudi: "Sistem Informasi Bisnis",
+      ipk: 3.49,
+      alasan: "Memenuhi persyaratan beasiswa"
+    };
+
+    const result = validatePengajuan(data);
+
+    expect(result.valid).toBe(false);
+    expect(result.errors).toContain(
+      "IPK harus berupa angka antara 3.5 sampai 4."
+    );
+  });
+
+  // Test 6: IPK tepat pada batas minimal
+  test("TC-06: IPK tepat 3.5 diterima", () => {
+    const data = {
+      nama: "Reisma",
+      nim: "2341760001",
+      email: "reisma@gmail.com",
+      programStudi: "Sistem Informasi Bisnis",
+      ipk: 3.5,
+      alasan: "Memenuhi persyaratan beasiswa"
+    };
+
+    const result = validatePengajuan(data);
+
+    expect(result.valid).toBe(true);
+    expect(result.errors).toHaveLength(0);
   });
 
 });

@@ -37,10 +37,10 @@ function validatePengajuan(data) {
     data.ipk === null ||
     data.ipk === "" ||
     !Number.isFinite(ipk) ||
-    ipk < 0 ||
+    ipk < 3.5 ||
     ipk > 4
   ) {
-    errors.push("IPK harus berupa angka antara 0 sampai 4.");
+    errors.push("IPK harus berupa angka antara 3.5 sampai 4.");
   }
 
   // Validasi alasan pengajuan
